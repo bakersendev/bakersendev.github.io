@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baker Solomon Sentamu — Full-Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0d1117;
+  --ink-muted:#4a5568;
+  --ink-faint:#8a96a8;
+  --surface:#f8faff;
+  --surface-alt:#eef2fb;
+  --blue:#1a56db;
+  --blue-dark:#1140a6;
+  --blue-light:#e8effd;
+  --blue-mid:#3b82f6;
+  --border:rgba(26,86,219,0.1);
+  --border-strong:rgba(26,86,219,0.25);
+  --radius:6px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--surface);color:var(--ink);font-size:16px;line-height:1.6;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:1rem 3rem;background:rgba(248,250,255,0.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--ink);text-decoration:none}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{font-size:0.82rem;color:var(--ink-muted);text-decoration:none;letter-spacing:0.04em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--blue)}
+.nav-cta{background:var(--blue);color:#fff !important;padding:0.5rem 1.2rem;border-radius:var(--radius);font-weight:500 !important;transition:background 0.2s !important}
+.nav-cta:hover{background:var(--blue-dark) !important}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 3rem 5rem;position:relative;overflow:hidden;border-bottom:1px solid var(--border)}
+.hero-bg{position:absolute;top:-20%;right:-10%;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,0.08) 0%,transparent 70%);pointer-events:none}
+.hero-bg2{position:absolute;bottom:-15%;left:-5%;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(26,86,219,0.05) 0%,transparent 70%);pointer-events:none}
+.hero-kicker{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.72rem;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--blue);margin-bottom:1.4rem;background:var(--blue-light);padding:0.35rem 0.9rem;border-radius:2rem;width:fit-content}
+.kicker-dot{width:6px;height:6px;border-radius:50%;background:var(--blue);flex-shrink:0;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.hero-name{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,7vw,6.5rem);font-weight:700;line-height:0.97;letter-spacing:-0.02em;margin-bottom:0.6rem}
+.hero-name em{font-style:italic;color:var(--blue)}
+.hero-role{font-size:1.1rem;font-weight:300;color:var(--ink-muted);margin-bottom:1.6rem}
+.hero-tagline{max-width:560px;font-size:1.05rem;font-weight:400;color:var(--ink-muted);line-height:1.75;margin-bottom:2.5rem}
+.hero-tagline strong{color:var(--ink);font-weight:500}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3.5rem}
+.btn-primary{display:inline-flex;align-items:center;gap:0.5rem;padding:0.85rem 2rem;background:var(--blue);color:#fff;font-size:0.9rem;font-weight:500;text-decoration:none;border-radius:var(--radius);transition:background 0.2s;box-shadow:0 4px 14px rgba(26,86,219,0.25)}
+.btn-primary:hover{background:var(--blue-dark)}
+.btn-ghost{display:inline-flex;align-items:center;gap:0.5rem;padding:0.85rem 2rem;border:1.5px solid var(--border-strong);color:var(--ink);font-size:0.9rem;font-weight:400;text-decoration:none;border-radius:var(--radius);transition:border-color 0.2s,color 0.2s}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+.hero-proof{display:flex;gap:2.5rem;padding-top:2.5rem;border-top:1px solid var(--border)}
+.proof-item{font-size:0.82rem;color:var(--ink-muted)}
+.proof-item strong{display:block;font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--ink);line-height:1}
+
+/* SECTION */
+section{padding:5.5rem 3rem;border-bottom:1px solid var(--border)}
+.section-label{font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--blue);font-weight:500;margin-bottom:0.6rem}
+.section-heading{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,3.5vw,2.5rem);font-weight:700;line-height:1.15;margin-bottom:2.5rem}
+.section-heading em{font-style:italic;color:var(--blue)}
+
+/* ABOUT — two col */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.about-lead{font-size:1rem;color:var(--ink-muted);line-height:1.8;margin-bottom:1.5rem}
+.exp-list{list-style:none;display:flex;flex-direction:column;gap:1rem}
+.exp-item{padding:1rem 1.2rem;border:1px solid var(--border);border-radius:var(--radius);background:#fff;border-left:3px solid var(--blue)}
+.exp-role{font-weight:500;font-size:0.9rem;color:var(--ink)}
+.exp-company{font-size:0.8rem;color:var(--blue);margin-bottom:0.2rem}
+.exp-date{font-size:0.75rem;color:var(--ink-faint)}
+
+/* SKILLS */
+.skills-cols{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.skill-block{padding:1.2rem 1.4rem;border:1px solid var(--border);border-radius:var(--radius);background:#fff}
+.skill-block-label{font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--blue);font-weight:500;margin-bottom:0.8rem}
+.tags{display:flex;flex-wrap:wrap;gap:0.4rem}
+.tag{padding:0.28rem 0.75rem;border:1px solid var(--border);border-radius:2rem;font-size:0.77rem;color:var(--ink-muted)}
+.tag.hot{background:var(--blue-light);border-color:rgba(26,86,219,0.2);color:var(--blue);font-weight:500}
+
+/* WORK */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.project-card{padding:1.4rem 1.6rem;background:#fff;border-right:1px solid var(--border);border-bottom:1px solid var(--border);text-decoration:none;color:inherit;display:flex;align-items:center;justify-content:space-between;gap:1rem;transition:background 0.15s}
+.project-card:hover{background:var(--blue-light)}
+.project-name{font-weight:500;font-size:0.92rem;color:var(--ink)}
+.project-url{font-size:0.75rem;color:var(--ink-faint);margin-top:2px}
+.project-arrow{font-size:1rem;color:var(--blue);opacity:0;transition:opacity 0.15s;flex-shrink:0}
+.project-card:hover .project-arrow{opacity:1}
+
+/* EXPLORING */
+.explore-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:0}
+.explore-card{padding:1.4rem;border:1px solid var(--border);border-radius:var(--radius);background:#fff}
+.explore-icon{font-size:1.3rem;margin-bottom:0.6rem}
+.explore-title{font-weight:500;font-size:0.92rem;margin-bottom:0.3rem}
+.explore-desc{font-size:0.8rem;color:var(--ink-muted);line-height:1.55}
+
+/* CONTACT */
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.contact-lead{font-size:1rem;color:var(--ink-muted);line-height:1.75;margin-bottom:2rem}
+.contact-cards{display:flex;flex-direction:column;gap:0.8rem}
+.contact-card{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;border:1px solid var(--border);border-radius:var(--radius);background:#fff;text-decoration:none;color:inherit;transition:border-color 0.2s,box-shadow 0.2s}
+.contact-card:hover{border-color:var(--blue);box-shadow:0 2px 12px rgba(26,86,219,0.1)}
+.cc-icon{width:38px;height:38px;border-radius:var(--radius);background:var(--blue-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--blue);font-weight:700;font-size:0.82rem}
+.cc-label{font-weight:500;font-size:0.85rem}
+.cc-value{font-size:0.77rem;color:var(--ink-faint)}
+
+/* FOOTER */
+footer{padding:2rem 3rem;display:flex;justify-content:space-between;align-items:center;font-size:0.77rem;color:var(--ink-faint)}
+.footer-brand{font-family:'Playfair Display',serif;font-weight:700;font-size:0.9rem;color:var(--ink-muted)}
+
+@media(max-width:860px){
+  nav{padding:1rem 1.5rem}
+  .nav-links li:not(:last-child){display:none}
+  .hero,.section{padding:7rem 1.5rem 4rem}
+  section{padding:4rem 1.5rem}
+  .about-grid,.contact-inner,.skills-cols{grid-template-columns:1fr;gap:2rem}
+  .explore-row{grid-template-columns:1fr}
+  .projects-grid{grid-template-columns:1fr}
+  .hero-proof{flex-wrap:wrap;gap:1.5rem}
+  footer{flex-direction:column;gap:0.4rem;text-align:center;padding:2rem 1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Bakersen</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a class="nav-cta" href="https://wa.me/256774656364" target="_blank" rel="noopener">Hire me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-bg2"></div>
+  <div class="hero-kicker"><span class="kicker-dot"></span> Open to new projects</div>
+  <h1 class="hero-name">Baker Solomon<br><em>Sentamu</em></h1>
+  <p class="hero-role">Full-Stack Developer &middot; Mobile Engineer &middot; BI Engineer</p>
+  <p class="hero-tagline">I build <strong>fast, scalable web &amp; mobile apps</strong> — from pixel-perfect frontends to robust backends and data pipelines. CS graduate from Makerere. 10+ years shipping real products.</p>
+  <div class="hero-actions">
+    <a class="btn-primary" href="https://wa.me/256774656364" target="_blank" rel="noopener">Let's talk &rarr;</a>
+    <a class="btn-ghost" href="#work">See my work</a>
+  </div>
+  <div class="hero-proof">
+    <div class="proof-item"><strong>10+</strong> Years experience</div>
+    <div class="proof-item"><strong>40+</strong> Websites delivered</div>
+    <div class="proof-item"><strong>3</strong> Companies &amp; counting</div>
+
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <div class="section-label">Who I am</div>
+      <h2 class="section-heading">Dedicated builder, <em>continuous</em> learner</h2>
+      <p class="about-lead">I'm a full-stack and mobile developer with a decade of hands-on experience — from designing interfaces in Figma to architecting APIs, data warehouses, and blockchain wallets. I care about clean code, great UX, and real outcomes for real clients.</p>
+      <p class="about-lead">Currently a BI &amp; Data Warehousing Engineer at Uganda Telecommunications Corporation Limited, and always open to building something great on the side.</p>
+    </div>
+    <div>
+      <div class="section-label">Experience</div>
+      <ul class="exp-list">
+        <li class="exp-item">
+          <div class="exp-company">Uganda Telecommunications Corporation Limited</div>
+          <div class="exp-role">BI &amp; Data Warehousing Engineer</div>
+          <div class="exp-date">June 2024 – Present</div>
+        </li>
+        <li class="exp-item">
+          <div class="exp-company">Binusu</div>
+          <div class="exp-role">Software Developer</div>
+          <div class="exp-date">February 2023 – 2024</div>
+        </li>
+        <li class="exp-item">
+          <div class="exp-company">CryptoSavannah</div>
+          <div class="exp-role">Software Developer</div>
+          <div class="exp-date">February 2022 – March 2023</div>
+        </li>
+        <li class="exp-item">
+          <div class="exp-company">Refactory</div>
+          <div class="exp-role">Website Developer &amp; Scrum Master</div>
+          <div class="exp-date">October 2016 – May 2021</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="padding-top:4rem;padding-bottom:4rem">
+  <div class="section-label">Skills</div>
+  <h2 class="section-heading" style="margin-bottom:1.8rem">The full <em>stack</em></h2>
+  <div class="skills-cols">
+    <div class="skill-block">
+      <div class="skill-block-label">Frontend</div>
+      <div class="tags">
+        <span class="tag hot">React</span>
+        <span class="tag hot">Next.js</span>
+        <span class="tag">React Native</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">HTML &amp; CSS</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-label">Backend</div>
+      <div class="tags">
+        <span class="tag hot">Node.js</span>
+        <span class="tag hot">Spring Boot</span>
+        <span class="tag">Django</span>
+        <span class="tag">FastAPI</span>
+        <span class="tag">Flask</span>
+        <span class="tag">PHP</span>
+        <span class="tag">Java</span>
+        <span class="tag">Python</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-label">Databases &amp; Data</div>
+      <div class="tags">
+        <span class="tag hot">PostgreSQL</span>
+        <span class="tag hot">MongoDB</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">ETL &amp; Data Warehousing</span>
+        <span class="tag">BI &amp; Analytics</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-label">Tools &amp; Design</div>
+      <div class="tags">
+        <span class="tag">Git &amp; GitHub</span>
+        <span class="tag">Figma</span>
+        <span class="tag">Illustrator</span>
+        <span class="tag">Photoshop</span>
+        <span class="tag">Linux</span>
+        <span class="tag">WordPress</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="section-label">Selected work</div>
+  <h2 class="section-heading">13 live sites — <em>zero</em> templates</h2>
+  <div class="projects-grid">
+
+    <a class="project-card" href="https://mbalepeopleshospital.org" target="_blank" rel="noopener">
+      <div><div class="project-name">Mbale People's Hospital</div></div>
+      <div class="project-arrow">↗</div>
+    </a>
+
+    <a class="project-card" href="https://aheartforasoul.org" target="_blank" rel="noopener">
+      <div><div class="project-name">A Heart For A Soul Ministries</div></div>
+      <div class="project-arrow">↗</div>
+    </a>
+
+    <a class="project-card" href="https://tomorrowisland.org" target="_blank" rel="noopener">
+      <div><div class="project-name">Tomorrow Island</div></div>
+      <div class="project-arrow">↗</div>
+    </a>
+
+    <a class="project-card" href="https://mengather.org" target="_blank" rel="noopener">
+      <div><div class="project-name">Men Gather</div></div>
+      <div class="project-arrow">↗</div>
+    </a>
+
+    <a class="project-card" href="https://cristaladvocates.com" target="_blank" rel="noopener">
+      <div><div class="project-name">Cristal Advocates</div></div>
+      <div class="project-arrow">↗</div>
+    </a>
+
+    <a class="project-card" href="https://www.marucredit.com" target="_blank" rel="noopener">
+      <div><div class="project-name">Maru Credit</div></div>
+      <div class="project-arrow">↗</div>
+    </a>
+
+    <a class="project-card" href="https://www.pispa.africa" target="_blank" rel="noopener">
+      <div><div class="project-name">PISPA Africa</div></div>
+      <div class="project-arrow">↗</div>
+    </a>
+
+    <a class="project-card" href="https://www.utcl.co.ug" target="_blank" rel="noopener">
+      <div><div class="project-name">UTCL Uganda</div></div>
+      <div class="project-arrow">↗</div>
+    </a>
+
+    <a class="project-card" href="http://www.mayanatureresort.com" target="_blank" rel="noopener">
+      <div><div class="project-name">Maya Nature Resort</div></div>
+      <div class="project-arrow">↗</div>
+    </a>
+
+    <a class="project-card" href="https://redoakgroup.ug" target="_blank" rel="noopener">
+      <div><div class="project-name">Red Oak Group Uganda</div></div>
+      <div class="project-arrow">↗</div>
+    </a>
+
+    <a class="project-card" href="https://www.ssemucleaningservices.com" target="_blank" rel="noopener">
+      <div><div class="project-name">Ssemu Cleaning Services</div></div>
+      <div class="project-arrow">↗</div>
+    </a>
+
+    <a class="project-card" href="https://mygreatprice.org" target="_blank" rel="noopener">
+      <div><div class="project-name">My Great Price</div></div>
+      <div class="project-arrow">↗</div>
+    </a>
+
+    <a class="project-card" href="http://fireworks7000.com" target="_blank" rel="noopener">
+      <div><div class="project-name">Fireworks 7000</div></div>
+      <div class="project-arrow">↗</div>
+    </a>
+
+  </div>
+</section>
+
+<!-- EXPLORING -->
+<section id="exploring" style="padding-top:4rem;padding-bottom:4rem">
+  <div class="section-label">Currently exploring</div>
+  <h2 class="section-heading" style="margin-bottom:1.5rem">Always <em>levelling up</em></h2>
+  <div class="explore-row">
+    <div class="explore-card">
+      <div class="explore-icon">🤖</div>
+      <div class="explore-title">Machine Learning</div>
+      <div class="explore-desc">Building smarter apps with predictive models and intelligent automation.</div>
+    </div>
+    <div class="explore-card">
+      <div class="explore-icon">📊</div>
+      <div class="explore-title">Data Science</div>
+      <div class="explore-desc">Turning raw data into decisions — Python, stats, and visualisation.</div>
+    </div>
+    <div class="explore-card">
+      <div class="explore-icon">⛓️</div>
+      <div class="explore-title">Blockchain</div>
+      <div class="explore-desc">Smart contracts and Web3 wallets — already shipped one at Binusu.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div>
+      <div class="section-label">Get in touch</div>
+      <h2 class="section-heading">Ready to build<br><em>something great?</em></h2>
+      <p class="contact-lead">Whether you need a full product built from scratch, a website, a data pipeline, or just want to collaborate — I'm one message away. Let's make it happen.</p>
+      <a class="btn-primary" href="https://wa.me/256774656364" target="_blank" rel="noopener">WhatsApp me &rarr;</a>
+    </div>
+    <div class="contact-cards">
+      <a class="contact-card" href="https://wa.me/256774656364" target="_blank" rel="noopener">
+        <div class="cc-icon">WA</div>
+        <div><div class="cc-label">WhatsApp</div><div class="cc-value">+256 774 656 364</div></div>
+      </a>
+      <a class="contact-card" href="mailto:bakersen@gmail.com">
+        <div class="cc-icon">@</div>
+        <div><div class="cc-label">Email</div><div class="cc-value">bakersen@gmail.com</div></div>
+      </a>
+      <a class="contact-card" href="https://www.linkedin.com/in/bakersen/" target="_blank" rel="noopener">
+        <div class="cc-icon">in</div>
+        <div><div class="cc-label">LinkedIn</div><div class="cc-value">linkedin.com/in/bakersen</div></div>
+      </a>
+      <a class="contact-card" href="https://github.com/bakersendev" target="_blank" rel="noopener">
+        <div class="cc-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+        </div>
+        <div><div class="cc-label">GitHub</div><div class="cc-value">github.com/bakersendev</div></div>
+      </a>
+      <a class="contact-card" href="https://x.com/bakersen" target="_blank" rel="noopener">
+        <div class="cc-icon">𝕏</div>
+        <div><div class="cc-label">X / Twitter</div><div class="cc-value">@bakersen</div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-brand">Baker Solomon Sentamu</span>
+  <span>Full-Stack · Mobile · BI Engineer</span>
+  <span>bakersen@gmail.com</span>
+</footer>
+
+</body>
+</html>
